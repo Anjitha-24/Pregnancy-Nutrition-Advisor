@@ -17,8 +17,11 @@ const PORT = 3000;
 let aiClient: GoogleGenAI | null = null;
 function getAIClient(): GoogleGenAI {
   if (!aiClient) {
-    const key = process.env.GEMINI_API_KEY;
-    if (!key) {
+    let key = process.env.GEMINI_API_KEY;
+    if (key) {
+      key = key.trim().replace(/^["']|["']$/g, "").trim();
+      console.log(`[INIT] GEMINI_API_KEY parsed and sanitized. Length: ${key.length}, Starts-with-AIza: ${key.startsWith("AIza")}, Starts-with-AQ: ${key.startsWith("AQ")}`);
+    } else {
       console.warn("WARNING: GEMINI_API_KEY environment variable is not defined. Using mock fallback mode for build safety.");
     }
     aiClient = new GoogleGenAI({
@@ -191,9 +194,12 @@ app.post("/api/generate-meal-plan", async (req, res) => {
   }
   const userProfile = profile as UserProfile;
 
-  // If Gemini API Key is missing or default dummy placeholder, use high fidelity clinical fallback directly
-  if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY === "dummy_api_key_for_compilation") {
-    console.info("Using highly grounded clinical fallback meal plan (API key is not present/valid).");
+  // Sanitize and check key inside the route dynamically 
+  let rawKey = process.env.GEMINI_API_KEY || "";
+  let cleanKey = rawKey.trim().replace(/^["']|["']$/g, "").trim();
+  
+  if (!cleanKey || cleanKey === "dummy_api_key_for_compilation" || cleanKey.length < 10) {
+    console.info("Using highly grounded clinical fallback meal plan (API key is not present, is empty, fallback dummy, or too short).");
     return res.json(generateMockMealPlan(userProfile));
   }
 
@@ -288,9 +294,12 @@ app.post("/api/nutritionist-chat", async (req, res) => {
   const userProfile = profile as UserProfile;
   const loggedSymptoms = symptoms as string[] || [];
 
-  // If Gemini API Key is missing or default dummy placeholder, use highly grounded clinical fallback directly
-  if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY === "dummy_api_key_for_compilation") {
-    console.info("Using highly grounded clinical fallback chat (API key is not present/valid).");
+  // Sanitize and check key inside the route dynamically
+  let rawKey = process.env.GEMINI_API_KEY || "";
+  let cleanKey = rawKey.trim().replace(/^["']|["']$/g, "").trim();
+  
+  if (!cleanKey || cleanKey === "dummy_api_key_for_compilation" || cleanKey.length < 10) {
+    console.info("Using highly grounded clinical fallback chat (API key is not present, is empty, fallback dummy, or too short).");
     return res.json(generateMockChatResponse(messages, userProfile, loggedSymptoms));
   }
 

@@ -113,7 +113,7 @@ I can help clarify specific dietary choices, calculate safe supplement quantitie
                 )}
 
                 <div className="flex flex-col gap-1.5 min-w-0">
-                  <div className={`p-4 rounded-2xl text-xs font-sans leading-relaxed ${
+                  <div className={`p-4 rounded-2xl text-sm font-sans leading-relaxed ${
                     isUser
                       ? 'bg-[#4A5D54] text-white rounded-tr-none'
                       : 'bg-white border border-[#E8E4DF] text-[#3D3B38] shadow-xs rounded-tl-none'
@@ -217,7 +217,7 @@ I can help clarify specific dietary choices, calculate safe supplement quantitie
               <div className="p-2 rounded-full bg-[#FDF1EE] text-[#A67D71] mt-1 shrink-0 animate-pulse">
                 <Sparkles className="h-4 w-4" />
               </div>
-              <div className="p-3 bg-white border border-[#E8E4DF] rounded-2xl rounded-tl-none font-sans text-xs text-[#8C8882] flex items-center gap-1.5 shadow-xs">
+              <div className="p-3 bg-white border border-[#E8E4DF] rounded-2xl rounded-tl-none font-sans text-sm text-[#8C8882] flex items-center gap-1.5 shadow-xs">
                 <div className="flex gap-1">
                   <div className="h-1.5 w-1.5 bg-[#8C8882] rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
                   <div className="h-1.5 w-1.5 bg-[#8C8882] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
@@ -239,7 +239,7 @@ I can help clarify specific dietary choices, calculate safe supplement quantitie
           onChange={(e) => setInputText(e.target.value)}
           disabled={loading}
           placeholder="Ask a question (e.g. 'Can I consume coffee?' or 'Explain Folate needs')"
-          className="flex-1 px-4 py-2 border border-[#E8E4DF] rounded-xl font-sans text-xs text-[#3D3B38] focus:outline-none focus:ring-1 focus:ring-[#8DAA9D] bg-[#F9F8F6]"
+          className="flex-1 px-4 py-2 border border-[#E8E4DF] rounded-xl font-sans text-sm text-[#3D3B38] focus:outline-none focus:ring-1 focus:ring-[#8DAA9D] bg-[#F9F8F6]"
         />
         <button
           type="submit"

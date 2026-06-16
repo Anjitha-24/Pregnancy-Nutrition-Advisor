@@ -223,55 +223,55 @@ export default function MealPlanner({ profile, symptoms, onSaveApprovedPlan, sav
 
             {/* Editable Text area elements (Slide 24: Correct Edit State) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5 flex-1">
                 <label className="font-sans text-xs font-bold text-[#4A5D54] uppercase tracking-wider">🍳 Breakfast Recommendation</label>
                 {isEditing ? (
                   <textarea
                     value={breakfast}
                     onChange={(e) => setBreakfast(e.target.value)}
-                    className="p-3 border border-[#E8E4DF] rounded-xl font-sans text-xs leading-relaxed bg-white focus:outline-none focus:ring-1 focus:ring-[#8DAA9D] h-24 text-[#3D3B38]"
+                    className="p-3 border border-[#E8E4DF] rounded-xl font-sans text-sm leading-relaxed bg-white focus:outline-none focus:ring-1 focus:ring-[#8DAA9D] h-24 text-[#3D3B38]"
                   />
                 ) : (
-                  <p className="p-3 bg-white border border-[#E8E4DF] rounded-2xl font-sans text-xs leading-relaxed text-[#3D3B38]">{breakfast}</p>
+                  <p className="p-4 bg-white border border-[#E8E4DF] rounded-2xl font-sans text-sm leading-relaxed text-[#3D3B38] shadow-2xs">{breakfast}</p>
                 )}
               </div>
 
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5 flex-1">
                 <label className="font-sans text-xs font-bold text-[#4A5D54] uppercase tracking-wider">🥗 Lunch Recommendation</label>
                 {isEditing ? (
                   <textarea
                     value={lunch}
                     onChange={(e) => setLunch(e.target.value)}
-                    className="p-3 border border-[#E8E4DF] rounded-xl font-sans text-xs leading-relaxed bg-white focus:outline-none focus:ring-1 focus:ring-[#8DAA9D] h-24 text-[#3D3B38]"
+                    className="p-3 border border-[#E8E4DF] rounded-xl font-sans text-sm leading-relaxed bg-white focus:outline-none focus:ring-1 focus:ring-[#8DAA9D] h-24 text-[#3D3B38]"
                   />
                 ) : (
-                  <p className="p-3 bg-white border border-[#E8E4DF] rounded-2xl font-sans text-xs leading-relaxed text-[#3D3B38]">{lunch}</p>
+                  <p className="p-4 bg-white border border-[#E8E4DF] rounded-2xl font-sans text-sm leading-relaxed text-[#3D3B38] shadow-2xs">{lunch}</p>
                 )}
               </div>
 
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5 flex-1">
                 <label className="font-sans text-xs font-bold text-[#4A5D54] uppercase tracking-wider">🍛 Dinner Recommendation</label>
                 {isEditing ? (
                   <textarea
                     value={dinner}
                     onChange={(e) => setDinner(e.target.value)}
-                    className="p-3 border border-[#E8E4DF] rounded-xl font-sans text-xs leading-relaxed bg-white focus:outline-none focus:ring-1 focus:ring-[#8DAA9D] h-24 text-[#3D3B38]"
+                    className="p-3 border border-[#E8E4DF] rounded-xl font-sans text-sm leading-relaxed bg-white focus:outline-none focus:ring-1 focus:ring-[#8DAA9D] h-24 text-[#3D3B38]"
                   />
                 ) : (
-                  <p className="p-3 bg-white border border-[#E8E4DF] rounded-2xl font-sans text-xs leading-relaxed text-[#3D3B38]">{dinner}</p>
+                  <p className="p-4 bg-white border border-[#E8E4DF] rounded-2xl font-sans text-sm leading-relaxed text-[#3D3B38] shadow-2xs">{dinner}</p>
                 )}
               </div>
 
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5 flex-1">
                 <label className="font-sans text-xs font-bold text-[#4A5D54] uppercase tracking-wider">🍎 High Nutrition Snacks</label>
                 {isEditing ? (
                   <textarea
                     value={snacks}
                     onChange={(e) => setSnacks(e.target.value)}
-                    className="p-3 border border-[#E8E4DF] rounded-xl font-sans text-xs leading-relaxed bg-white focus:outline-none focus:ring-1 focus:ring-[#8DAA9D] h-24 text-[#3D3B38]"
+                    className="p-3 border border-[#E8E4DF] rounded-xl font-sans text-sm leading-relaxed bg-white focus:outline-none focus:ring-1 focus:ring-[#8DAA9D] h-24 text-[#3D3B38]"
                   />
                 ) : (
-                  <p className="p-3 bg-white border border-[#E8E4DF] rounded-2xl font-sans text-xs leading-relaxed text-[#3D3B38]">{snacks}</p>
+                  <p className="p-4 bg-white border border-[#E8E4DF] rounded-2xl font-sans text-sm leading-relaxed text-[#3D3B38] shadow-2xs">{snacks}</p>
                 )}
               </div>
             </div>
@@ -283,10 +283,10 @@ export default function MealPlanner({ profile, symptoms, onSaveApprovedPlan, sav
                 <textarea
                   value={analysis}
                   onChange={(e) => setAnalysis(e.target.value)}
-                  className="p-3 border border-[#E8E4DF] rounded-xl font-sans text-xs leading-relaxed bg-white focus:outline-none h-20 text-[#3D3B38]"
+                  className="p-3 border border-[#E8E4DF] rounded-xl font-sans text-sm leading-relaxed bg-white focus:outline-none h-20 text-[#3D3B38]"
                 />
               ) : (
-                <p className="font-sans text-xs leading-relaxed text-[#3D3B38]">{analysis}</p>
+                <p className="font-sans text-sm leading-relaxed text-[#3D3B38]">{analysis}</p>
               )}
             </div>
 

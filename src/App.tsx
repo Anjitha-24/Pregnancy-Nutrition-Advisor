@@ -500,21 +500,21 @@ export default function App() {
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          <div className="p-3 bg-[#F9F8F6] border border-[#E8E4DF] rounded-xl">
-                            <span className="font-sans text-[10px] font-bold text-[#8C8882] uppercase">Breakfast</span>
-                            <p className="font-sans text-xs mt-1 text-[#3D3B38] leading-normal">{plan.breakfast}</p>
+                          <div className="p-3.5 bg-[#F9F8F6] border border-[#E8E4DF] rounded-xl">
+                            <span className="font-sans text-[10px] font-bold text-[#8C8882] uppercase tracking-wider">Breakfast</span>
+                            <p className="font-sans text-sm mt-1 text-[#3D3B38] leading-normal">{plan.breakfast}</p>
                           </div>
-                          <div className="p-3 bg-[#F9F8F6] border border-[#E8E4DF] rounded-xl">
-                            <span className="font-sans text-[10px] font-bold text-[#8C8882] uppercase">Lunch</span>
-                            <p className="font-sans text-xs mt-1 text-[#3D3B38] leading-normal">{plan.lunch}</p>
+                          <div className="p-3.5 bg-[#F9F8F6] border border-[#E8E4DF] rounded-xl">
+                            <span className="font-sans text-[10px] font-bold text-[#8C8882] uppercase tracking-wider">Lunch</span>
+                            <p className="font-sans text-sm mt-1 text-[#3D3B38] leading-normal">{plan.lunch}</p>
                           </div>
-                          <div className="p-3 bg-[#F9F8F6] border border-[#E8E4DF] rounded-xl">
-                            <span className="font-sans text-[10px] font-bold text-[#8C8882] uppercase">Dinner</span>
-                            <p className="font-sans text-xs mt-1 text-[#3D3B38] leading-normal">{plan.dinner}</p>
+                          <div className="p-3.5 bg-[#F9F8F6] border border-[#E8E4DF] rounded-xl">
+                            <span className="font-sans text-[10px] font-bold text-[#8C8882] uppercase tracking-wider">Dinner</span>
+                            <p className="font-sans text-sm mt-1 text-[#3D3B38] leading-normal">{plan.dinner}</p>
                           </div>
-                          <div className="p-3 bg-[#F9F8F6] border border-[#E8E4DF] rounded-xl">
-                            <span className="font-sans text-[10px] font-bold text-[#8C8882] uppercase">Daily Snacks</span>
-                            <p className="font-sans text-xs mt-1 text-[#3D3B38] leading-normal">{plan.snacks}</p>
+                          <div className="p-3.5 bg-[#F9F8F6] border border-[#E8E4DF] rounded-xl">
+                            <span className="font-sans text-[10px] font-bold text-[#8C8882] uppercase tracking-wider">Daily Snacks</span>
+                            <p className="font-sans text-sm mt-1 text-[#3D3B38] leading-normal">{plan.snacks}</p>
                           </div>
                         </div>
 
