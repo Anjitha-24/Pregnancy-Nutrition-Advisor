@@ -1,0 +1,6 @@
+{
+  "name": "Pregnancy Nutrition Advisor",
+  "description": "A clinical pregnancy nutrition advisor with trimester-specific nutrient calculation, listeriosis safety tracking, exception symptom logs, and medical guidelines RAG citations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
