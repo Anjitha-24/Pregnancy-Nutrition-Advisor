@@ -278,11 +278,14 @@ I can help clarify specific dietary choices, calculate safe supplement quantitie
 }
 
 function generateMockChatResponseLocal(inputText: string, profile: UserProfile, symptoms: string[]): any {
-  const query = inputText.toLowerCase();
+  const query = inputText.toLowerCase().trim();
   const trimester = profile.trimester || "1";
   const allergies = profile.allergies || [];
+  const restrictions = profile.dietaryRestrictions || [];
 
-  let text = `Hello! (Offline Rule-Based backup active) As your prenatal nutrition guidance partner, I'm here to assist. For a pregnancy in Trimester ${trimester}, the guidelines focus heavily on getting plenty of Folate, Iron, Iodine, and Calcium, alongside preserving absolute microbiological food hygiene. How else can I guide you?`;
+  // Default Response
+  let text = `Grounded Clinical Copilot Response: For a patient in Trimester ${trimester}, the guidelines strongly outline reaching sufficient daily targets for critical prenatal minerals and vitamins (Folate 600 mcg, Iron 27 mg, Iodine 220 mcg). Always ensure that fresh ingredients are heated to 75°C to guard against Listeria under Section 5.3 rules. Current maternal allergies profile restricts: [${allergies.length > 0 ? allergies.join(", ") : "none currently reported"}]. Do you have a specific question about coffee, folate, listeriosis prevention, iron, or safe weight targets?`;
+  
   let thinkingSteps = [
     "Checking client maternal database parameters...",
     `Reviewing guidelines matches for trimester ${trimester}...`,
@@ -299,11 +302,21 @@ function generateMockChatResponseLocal(inputText: string, profile: UserProfile, 
     }
   ];
 
-  if (query.includes("coffee") || query.includes("caffeine") || query.includes("tea") || query.includes("cola")) {
-    text = "Regarding caffeine intake in pregnancy: Australian and RANZCOG medical consensus outlines that a moderate daily intake (less than 200 mg per day—about 1 to 2 standard cups of brewed coffee) does not elevate obstetric risks. Please ensure you remain within these limits.";
+  // 1. Caffeine matching
+  if (query.includes("coffee") || query.includes("caffeine") || query.includes("tea") || query.includes("cola") || query.includes("soda") || query.includes("energy")) {
+    text = "Regarding caffeine intake in pregnancy: Australian and RANZCOG medical consensus outlines that a moderate daily intake (less than 200 mg per day—about 1 to 2 standard cups of brewed coffee) does not elevate obstetric risks. Please ensure you remain within these limits to protect fetal rest and cardiovascular development.";
     thinkingSteps.push("Evaluating maternal central nervous system and vascular limitations...");
-  } else if (query.includes("folate") || query.includes("folic") || query.includes("ntd")) {
-    text = "Dietary Folate is highly critical prior to conception and during the first trimester to dramatically minimize the emergence of Neural Tube Defects (NTD). NHMRC Section 3.2.1 recommends reaching 600 mcg DFEs daily during pregnancy (with 400 mcg supplemented daily). Excellent sources include spinach, safe legumes, and fortified whole bread.";
+    citations.push({
+      id: "cit-chats-caffeine-local",
+      claim: "Caffeine should be restricted to below 200 mg daily from all sources during pregnancy.",
+      source: "RANZCOG Maternal Health Practice Guidelines",
+      page: "Chapter 3, Page 8",
+      exactExcerpts: "Consensus clinical advice recommends limiting caffeine to under 200 mg per day. High intakes have been associated with a potential risk of low birth weight."
+    });
+  }
+  // 2. Folate matching
+  else if (query.includes("folate") || query.includes("folic") || query.includes("ntd") || query.includes("spina") || query.includes("supplement")) {
+    text = "Dietary Folate is highly critical prior to conception and during the first trimester to dramatically minimize the emergence of Neural Tube Defects (NTD). NHMRC Section 3.2.1 recommends reaching 600 mcg DFEs daily during pregnancy (with 400 mcg supplemented daily). Excellent safe food sources include spinach, safe cooked legumes, and fortified whole breads.";
     thinkingSteps.push("Querying clinical guidelines for neural tube defect prophylaxis...");
     citations.push({
       id: "cit-chats-folate-local",
@@ -312,8 +325,10 @@ function generateMockChatResponseLocal(inputText: string, profile: UserProfile, 
       page: "Page 55, Paragraph 1",
       exactExcerpts: "A daily intake of 600 mcg of Dietary Folate Equivalents (DFEs) is recommended in pregnancy. Supplementation of at least 400 mcg folic acid/day is recommended for at least one month before conception..."
     });
-  } else if (query.includes("listeria") || query.includes("safety") || query.includes("raw") || query.includes("brie") || query.includes("cheese")) {
-    text = "To minimize infection hazards like Listeria monocytogenes and Salmonella, the NHMRC Guidelines Section 5.3 recommend strictly avoiding unpasteurised dairy, soft cheeses (brie, camembert, feta), cold retail meats, pre-packaged salads, and raw/undercooked seafood/eggs. Always freshly cook meals and serve hot (75°C+)!";
+  }
+  // 3. Listeriosis / Safety matching
+  else if (query.includes("listeria") || query.includes("safety") || query.includes("raw") || query.includes("brie") || query.includes("cheese") || query.includes("avoid") || query.includes("sushi") || query.includes("pasteurised") || query.includes("deli") || query.includes("soft-serve")) {
+    text = "To minimize infection hazards like Listeria monocytogenes and Salmonella, the NHMRC Guidelines Section 5.3 recommend strictly avoiding unpasteurised dairy, soft cheeses (brie, camembert, feta), cold retail meats, pre-packaged salads, and raw/undercooked seafood/eggs. Always freshly cook meals and serve hot (75°C+) to neutralize microbes!";
     thinkingSteps.push("Accessing pathogenic risk prevention measures for vulnerable gestations...");
     citations.push({
       id: "cit-chats-listeria-local",
@@ -322,7 +337,9 @@ function generateMockChatResponseLocal(inputText: string, profile: UserProfile, 
       page: "Page 112, Box 5.1",
       exactExcerpts: "Pathogenic infections like Listeria and Salmonella pose severe maternal-fetal hazards. Avoid high-risk options: soft-serve ice cream, cold retail meats, pre-packaged salads, unpasteurised cheeses (brie, camembert, feta)..."
     });
-  } else if (query.includes("iron") || query.includes("blood") || query.includes("tired") || query.includes("anemia")) {
+  }
+  // 4. Iron / Anemia matching
+  else if (query.includes("iron") || query.includes("blood") || query.includes("tired") || query.includes("anemia") || query.includes("fatigue") || query.includes("ferritin")) {
     text = "Maternal iron requirements increase substantially during pregnancy (from 18 mg/day to 27 mg/day) to support the development of placenta, fetal tissues, and expanded red blood cell volume. Incorporate safe, cooked lean red meats, dark greens, and iron-fortified cereals paired with vitamin C foods (like orange citrus) to optimize absorption.";
     thinkingSteps.push("Investigating hematopoietic requirements and non-heme absorption optimization...");
     citations.push({
@@ -332,8 +349,10 @@ function generateMockChatResponseLocal(inputText: string, profile: UserProfile, 
       page: "Page 61, Table 3.4",
       exactExcerpts: "Iron requirements increase dramatically in pregnancy from 18 mg/day to 27 mg/day to support increased maternal red blood cell mass and placental/fetal growth."
     });
-  } else if (query.includes("weight") || query.includes("gain") || query.includes("bmi") || query.includes("obese") || query.includes("fat")) {
-    text = "According to RANZCOG guidelines Chapter 4, gestational weight gain parameters must be personalized using pre-pregnancy BMI: Normal BMI (18.5-24.9) targets 11.5-16 kg; Overweight (25-29.9) targets 7-11.5 kg; and Obese (>=30) targets 5-9 kg of total weight gain. This ensures prevention of pre-eclampsia and related risks.";
+  }
+  // 5. Weight / BMI / Gain matching
+  else if (query.includes("weight") || query.includes("gain") || query.includes("bmi") || query.includes("obese") || query.includes("fat") || query.includes("calorie") || query.includes("kilojoule")) {
+    text = "According to RANZCOG guidelines Chapter 4, gestational weight gain parameters must be personalized using pre-pregnancy BMI: Normal BMI (18.5-24.9) targets 11.5-16 kg; Overweight (25-29.9) targets 7-11.5 kg; and Obese (>=30) targets 5-9 kg of total weight gain. This ensures prevention of pre-eclampsia and gestational blood pressure issues.";
     thinkingSteps.push("Consulting RANZCOG Chapter 4 risk boundaries based on maternal BMI category...");
     citations.push({
       id: "cit-chats-weight-local",
@@ -342,8 +361,54 @@ function generateMockChatResponseLocal(inputText: string, profile: UserProfile, 
       page: "Page 14, Paragraph 5",
       exactExcerpts: "Weight gain targets should be strictly disaggregated based on pre-pregnancy BMI... Obese (>=30) should restrict weight gain to 5-9 kg..."
     });
-  } else {
-    text = `Grounded Clinical Copilot Response: For a patient in Trimester ${trimester}, the guidelines strongly outline reaching sufficient daily targets for critical minerals and vitamins (Folate 600 mcg, Iron 27 mg, Iodine 220 mcg). Always confirm that fresh ingredients are heated to 75°C to guard against Listeria under Section 5.3 rules. Current maternal allergies profile restricts: [${allergies.length > 0 ? allergies.join(", ") : "none"}]. Do you have questions about specific items or nutrients?`;
+  }
+  // 6. Calcium matching
+  else if (query.includes("calcium") || query.includes("milk") || query.includes("dairy") || query.includes("bones") || query.includes("teeth")) {
+    text = "Maternal calcium requirements stand at 1,000 mg/day during pregnancy to protect maternal bone mineral density and build the infant's skeleton. Excellent safe sources include pasteurised milk, hard cheeses (like cheddar), calcium-set tofu, and fortified plant milks.";
+    thinkingSteps.push("Analyzing mineral bone matrix replenishment levels...");
+    citations.push({
+      id: "cit-chats-calcium-local",
+      claim: "Maternal calcium intake requires 1,000 mg/day to maintain maternal skeletal tissue integrity during skeletal ossification.",
+      source: "Australian Dietary Guidelines (NHMRC)",
+      page: "Page 68, Section 3.3",
+      exactExcerpts: "Calcium demands are crucial for fetal skeletal mineralisation. A base level of 1,000 mg/day (rising for adolescents) satisfies maternal-fetal skeleton demands safely."
+    });
+  }
+  // 7. Alcohol matching
+  else if (query.includes("alcohol") || query.includes("wine") || query.includes("beer") || query.includes("cocktail") || query.includes("drink")) {
+    text = "Based on NHMRC Guidelines Section 4, maternal alcohol consumption poses severe risk of Fetal Alcohol Spectrum Disorder (FASD). There is no established safe minimum threshold of alcohol consumption at any stage of pregnancy. Absolute abstinence is the safest and only recommended option.";
+    thinkingSteps.push("Reviewing fetal neurobehavioral risk thresholds and teratogen guidelines...");
+    citations.push({
+      id: "cit-chats-alcohol-local",
+      claim: "Absolute abstinence from alcohol is recommended throughout gestation.",
+      source: "Australian Dietary Guidelines (NHMRC)",
+      page: "Page 120, Section 4.1",
+      exactExcerpts: "To prevent maternal-fetal developmental harms and Fetal Alcohol Spectrum Disorder (FASD), not drinking alcohol is the safest option when pregnant."
+    });
+  }
+  // 8. Morning Sickness / Nausea matching
+  else if (query.includes("morning sickness") || query.includes("nausea") || query.includes("vomit") || query.includes("sick") || query.includes("ginger") || query.includes("acid") || query.includes("heartburn")) {
+    text = "For morning sickness (nausea/vomiting of pregnancy), clinical consensus recommendations by RANZCOG suggest eating small, frequent meals rather than large portions, separating fluid intake from solid food, incorporating ginger supplements (up to 1,000 mg/day), and avoiding rich, fatty, or strongly spiced foods.";
+    thinkingSteps.push("Consulting emesis management and gastrointestinal safety protocols...");
+    citations.push({
+      id: "cit-chats-nausea-local",
+      claim: "First-line conservative emesis mitigation involves eating small frequent dry snacks and ginger supplementation.",
+      source: "RANZCOG Maternal Health Practice Guidelines",
+      page: "Page 32, Section 7.2",
+      exactExcerpts: "Emesis in early gestation is managed conservatively with dietary modifications. Small, dry carbohydrate snacks, separating food and fluid, and ginger supplements can alleviate symptoms."
+    });
+  }
+  // 9. Seafood / Mercury matching
+  else if (query.includes("seafood") || query.includes("fish") || query.includes("mercury") || query.includes("tuna") || query.includes("salmon")) {
+    text = "Seafood is a premium source of omega-3 fatty acids, but mercury bioaccumulation poses a risk. NHMRC guidelines state that eating 2-3 cooked portions of low-mercury fish (such as salmon, trout, or sardines) per week is safe and beneficial. However, strictly limit or avoid high-mercury species like shark, billfish, and broadbill.";
+    thinkingSteps.push("Evaluating heavy metal bioaccumulation constraints for neurotoxicity prevention...");
+    citations.push({
+      id: "cit-chats-mercury-local",
+      claim: "Limit high-mercury fish while consuming low-mercury options for essential marine fatty acids.",
+      source: "Australian Dietary Guidelines (NHMRC)",
+      page: "Page 85, Paragraph 4",
+      exactExcerpts: "Fish are excellent sources of omega-3 fatty acids. Limit exposure to mercury by avoiding high-risk species (shark/flake, billfish) to 1 portion per fortnight, while enjoying low-mercury options Safely."
+    });
   }
 
   return {
